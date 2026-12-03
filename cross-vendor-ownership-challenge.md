@@ -52,6 +52,7 @@ Create one programme-level defect with:
 - Timestamp and application/customer reference.
 - Correlation ID, where available.
 - Relevant API request/response and log references.
+- References to any linked supplier-specific defect or investigation tickets.
 - Severity, priority and initial escalation level.
 
 **Initial assessment:** Critical / P1, subject to confirmation of business impact and scope, because the customer cannot complete a core policy-creation journey.
@@ -76,7 +77,7 @@ Each supplier must confirm whether its component received the request, what proc
 
 The Test Lead initiates a focused cross-supplier investigation bridge.
 
-Participants:
+**Participants:**
 
 - Programme Test Lead.
 - Central Test Team representative.
@@ -100,7 +101,24 @@ The Test Lead maintains the programme-level action log and ensures that no suppl
 
 The investigation will follow the request across the complete processing chain.
 
-<escape>Customer / BlueWave UI → OrionTech API Gateway → OrionTech Orchestration → CoreSure Policy Administration → OrionTech Response → BlueWave UI</escape>
+```text
+Customer / BlueWave UI
+        |
+        v
+OrionTech API Gateway
+        |
+        v
+OrionTech Orchestration
+        |
+        v
+CoreSure Policy Administration
+        |
+        v
+OrionTech Response
+        |
+        v
+BlueWave UI
+```
 
 The exact processing sequence will be validated against the programme's architecture and interface design.
 
@@ -173,7 +191,7 @@ If retesting fails, the defect remains open and is returned for further investig
 
 ## 6. Escalation and Time-Bound Accountability
 
-Investigation and remediation commitments will follow the programme's agreed defect severity and escalation model.
+Investigation and remediation response targets will follow the programme's agreed severity-based service levels and supplier commitments. Where these are not yet established, the Test Lead will propose initial response and resolution targets for agreement with programme leadership and suppliers.
 
 | Trigger | Action | Escalation |
 |---|---|---|
@@ -182,8 +200,6 @@ Investigation and remediation commitments will follow the programme's agreed def
 | Investigation deadline missed | Escalate to supplier delivery leads and Test Lead | L2 – Programme |
 | Critical journey remains blocked or release milestone is at risk | Escalate to programme leadership and supplier senior management | L3 – Leadership |
 | Major customer/business impact | Immediate critical escalation and dedicated incident bridge | Critical / Sev1 |
-
-The proposed response targets in the defect management workbook will be used as the initial operating baseline, subject to agreement with programme leadership and supplier commitments.
 
 The Test Lead will maintain:
 

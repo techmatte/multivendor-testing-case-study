@@ -41,14 +41,14 @@ Automation candidates will be selected after reviewing the approved requirements
 
 ## 3. Automation Ownership and Governance
 
-A federated automation model will be used: suppliers remain responsible for automating and validating their own components, while the Central Test Team provides integrated automation direction and maintains programme-level visibility.
+A federated automation model will be used: suppliers remain responsible for automating and validating their own components, while the Central Test Team will define the integrated automation priorities, maintain visibility of cross-supplier coverage and dependencies, and ensure that automated results provide consistent evidence for programme-level quality decisions.
 
 | Area | Supplier Responsibility | Central Test Team Responsibility |
 |---|---|---|
 | Component automation | Build and maintain component-level automated tests | Review coverage and evidence |
 | API automation | Validate supplier APIs, request/response schemas and negative scenarios | Coordinate cross-system API and integration coverage |
 | UI automation | Automate stable component-level user workflows | Prioritise critical customer-journey regression |
-| Integration automation | Validate supplier interfaces and service interactions | Maintain integrated journey coverage across supplier boundaries |
+| Integration automation | Validate supplier interfaces and service interactions | Define and maintain programme-level integrated journey coverage across supplier boundaries, with supplier support for implementation and maintenance |
 | Regression execution | Execute supplier regression following changes | Coordinate integrated regression across affected journeys |
 | Execution reporting | Share results, failures and evidence | Consolidate programme-level automation status and risks |
 | Maintenance | Maintain scripts impacted by component changes | Monitor integrated suite stability and recurring failures |
@@ -70,10 +70,10 @@ Tool selection will consider the existing supplier technology stack, application
 |---|---|---|
 | Web UI automation | Playwright, Selenium | Browser-based customer journey and functional regression |
 | API automation | REST Assured, Postman | API validation, request/response checks and integration testing |
-| Programming languages | Java, Python, TypeScript / JavaScript | Test implementation based on the agreed framework and supplier stack |
+| Programming languages | Java, TypeScript / JavaScript | Test implementation based on the agreed framework and supplier stack |
 | CI/CD integration | Jenkins, GitHub Actions or existing programme CI/CD tooling | Trigger automated tests after deployments and scheduled regression runs |
-| Test and defect management | Programme-approved test/defect management platform | Traceability, execution status and defect linkage |
-| Performance testing | JMeter or an approved performance-testing tool | Load, response-time and capacity validation where required |
+| Test and defect management | Programme-approved test and defect management platform (e.g. Jira, subject to approval) | Traceability, execution status and defect linkage |
+| Performance testing | JMeter, Blazemeter or an approved performance-testing tool | Load, response-time and capacity validation where required |
 
 The tools listed are indicative options, not assumptions about the tools already adopted by the five suppliers. The programme should first assess existing capabilities and avoid introducing multiple overlapping frameworks without a clear benefit.
 
@@ -135,7 +135,7 @@ Automation reporting should measure business value and reliability rather than o
 |---|---|---|
 | Automation coverage | Automated scenarios compared with agreed automation candidates | Shows progress against prioritised scope |
 | Critical journey coverage | Critical customer journeys with reliable automated regression | Shows protection of business-critical flows |
-| Automation pass rate | Passed automated executions compared with completed executions | Highlights application and suite stability; review alongside failure classification |
+| Automation pass rate | Passed automated executions divided by total completed automated executions (passed + failed), excluding blocked, cancelled and skipped executions | Highlights application and suite stability; review alongside failure classification |
 | Execution duration | Time taken to execute agreed automated suites | Assesses regression feedback speed |
 | Defect detection | Valid application defects identified through automated execution | Indicates contribution to early defect detection |
 | Flaky test rate | Intermittent failures attributable to unstable tests | Measures automation reliability |
@@ -210,14 +210,4 @@ For Life360, the additional programme-level requirement is to extend these contr
 | Stage 4 – Implement | Build and integrate | Extend API, smoke and critical journey automation; integrate with CI/CD | Repeatable automated execution |
 | Stage 5 – Optimise | Improve reliability and coverage | Review failures, flaky tests, maintenance effort, execution time and coverage gaps | Sustainable automation capability |
 
-The roadmap will be aligned with the four-week UAT preparation timeline. Immediate priority should be given to stabilising existing automation, validating critical APIs and automating high-risk customer-journey regression where feasible. Broader automation expansion should not delay mandatory SIT/E2E validation or UAT readiness decisions.
-
-## 10. Key Success Factors
-
-- Business-critical journeys drive automation priorities.
-- Suppliers remain accountable for their component automation and quality.
-- The Central Test Team maintains integrated automation direction and programme visibility.
-- API and integration checks complement UI automation.
-- Automated results are traceable to requirements, defects and execution evidence.
-- Test stability and maintenance are measured alongside coverage.
-- Automation results support, but do not replace, evidence-based quality gates and business acceptance.
+During the four-week UAT preparation window, automation activities will run alongside the planned SIT/E2E testing cycles. The immediate focus will be on reviewing existing supplier automation, identifying gaps in critical customer journeys, stabilising high-value automated tests and establishing repeatable API and smoke-test execution. These activities will support the planned two-week testing cycle, with regression and readiness validation performed as part of the agreed testing and release activities. Scenarios that cannot be reliably automated within the available timeframe will remain covered through planned manual testing. Automation implementation must not delay mandatory testing or UAT readiness decisions.
